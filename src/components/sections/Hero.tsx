@@ -6,10 +6,10 @@ import poTraderImage from '@/assets/po-expert-trader.jpg.asset.json';
 import shophubImage from '@/assets/shophub.jpg.asset.json';
 
 const heroProjects = [
-  { name: 'PO Expert Trader', image: poTraderImage.url, alt: 'PO Expert Trader mobile trading interface' },
-  { name: 'ShopHub', image: shophubImage.url, alt: 'ShopHub mobile marketplace interface' },
-  { name: 'Drupp', image: druppImage.url, alt: 'Drupp ride-hailing app interface' },
-  { name: 'Support automation for ISPs', image: ispSupportImage.url, alt: 'Internet provider support automation chat interface' },
+  { name: 'PO Expert Trader', image: '/assets/po-expert-trader.jpg', alt: 'PO Expert Trader mobile trading interface' },
+  { name: 'ShopHub', image: '/assets/shophub.jpg', alt: 'ShopHub mobile marketplace interface' },
+  { name: 'Drupp', image: '/assets/drupp.jpg', alt: 'Drupp ride-hailing app interface' },
+  { name: 'Support automation for ISPs', image: '/assets/automated-support.jpg', alt: 'Internet provider support automation chat interface' },
 ];
 
 export const Hero = () => (

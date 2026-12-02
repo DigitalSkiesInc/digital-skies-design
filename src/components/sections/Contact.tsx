@@ -114,8 +114,8 @@ export const Contact = () => {
             <div className="flex items-center gap-3 text-muted-foreground">
               <Mail className="w-5 h-5 text-sky-400" />
               <span>Prefer email? Reach us at </span>
-              <a href="mailto:digitalskies1@gmail.com" className="text-sky-400 hover:text-sky-300 link-underline">
-                digitalskies1@gmail.com
+              <a href="mailto:info@digitalskies-tech.com" className="text-sky-400 hover:text-sky-300 link-underline">
+                info@digitalskies-tech.com
               </a>
             </div>
             <div className="flex items-center gap-3 text-muted-foreground">

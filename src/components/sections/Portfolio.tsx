@@ -39,7 +39,7 @@ export const Portfolio = () => {
             <CaseLink />
           </div>
           <div className="flex min-h-[360px] items-center justify-center bg-muted px-4 py-6 sm:min-h-[440px]">
-            <img src={shophubImage.url} alt="ShopHub product browsing and marketplace interface" className="h-full max-h-[440px] w-full object-contain" />
+            <img src="/assets/shophub.jpg" alt="ShopHub product browsing and marketplace interface" className="h-full max-h-[440px] w-full object-contain" />
           </div>
         </article>
       </div>
@@ -49,7 +49,7 @@ export const Portfolio = () => {
           <div className="relative mx-auto w-full max-w-[380px] overflow-hidden bg-secondary-foreground/5">
             <div className="relative aspect-[9/16] max-h-[540px]">
               <img
-                src={ispSupportImage.url}
+                src="/assets/automated-support.jpg"
                 alt="Support automation chat interface for an internet service provider"
                 className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-300 ${supportVideoReady ? 'opacity-0' : 'opacity-100'}`}
               />
@@ -60,12 +60,12 @@ export const Portfolio = () => {
                 loop
                 playsInline
                 preload="metadata"
-                poster={ispSupportImage.url}
+                poster="/assets/automated-support.jpg"
                 onCanPlay={() => setSupportVideoReady(true)}
                 onError={() => setSupportVideoReady(false)}
                 className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-300 ${supportVideoReady ? 'opacity-100' : 'opacity-0'}`}
               >
-                <source src={supportRecording} type="video/mp4" />
+                <source src="/assets/customer-support.mp4" type="video/mp4" />
               </video>
             </div>
             {!supportVideoReady && (
@@ -92,7 +92,7 @@ export const Portfolio = () => {
       <div className="container-wide pt-14 sm:pt-16 lg:pt-20">
         <article className="border-b border-border pb-12 sm:pb-16">
           <div className="overflow-hidden bg-muted">
-            <img src={easternBlendsImage.url} alt="Eastern Blends Ugandan specialty coffee website and product range" loading="lazy" className="aspect-[16/9] w-full object-cover" />
+            <img src="/assets/eastern-blends.jpg" alt="Eastern Blends Ugandan specialty coffee website and product range" loading="lazy" className="aspect-[16/9] w-full object-cover" />
           </div>
           <div className="grid gap-5 pt-5 sm:grid-cols-[.8fr_1.2fr] sm:items-start">
             <div>
@@ -113,7 +113,7 @@ export const Portfolio = () => {
         <div className="grid gap-10 pt-10 md:grid-cols-2 md:gap-8 lg:gap-12">
           <article>
             <div className="flex min-h-[300px] items-center justify-center bg-muted p-5 sm:min-h-[360px]">
-              <img src={druppImage.url} alt="Drupp ride-hailing app with live route and booking details" loading="lazy" className="h-full max-h-[360px] w-full object-contain" />
+              <img src="/assets/drupp.jpg" alt="Drupp ride-hailing app with live route and booking details" loading="lazy" className="h-full max-h-[360px] w-full object-contain" />
             </div>
             <div className="pt-5">
               <p className="micro-label mb-2 text-primary">Ride-hailing app · Nigeria</p>
@@ -129,7 +129,7 @@ export const Portfolio = () => {
 
           <article>
             <div className="flex min-h-[300px] items-center justify-center bg-muted p-5 sm:min-h-[360px]">
-              <img src={poTraderImage.url} alt="PO Expert Trader mobile forex analysis and trading interface" loading="lazy" className="h-full max-h-[360px] w-full object-contain" />
+              <img src="/assets/po-expert-trader.jpg" alt="PO Expert Trader mobile forex analysis and trading interface" loading="lazy" className="h-full max-h-[360px] w-full object-contain" />
             </div>
             <div className="pt-5">
               <p className="micro-label mb-2 text-primary">Mobile product · Forex</p>

@@ -35,10 +35,10 @@ export const Footer = () => {
               reliability, and clear communication.
             </p>
             <a
-              href="mailto:digitalskies1@gmail.com"
+              href="mailto:info@digitalskies-tech.com"
               className="text-sky-400 hover:text-sky-300 link-underline"
             >
-              digitalskies1@gmail.com
+              info@digitalskies-tech.com
             </a>
             <div >
               <span className="text-sky-400 hover:text-sky-300 mt-2 link-underline">+254 (729) 993774</span>

@@ -1,102 +1,61 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 
 const navLinks = [
-  { label: 'Services', href: '#services' },
-  { label: 'Process', href: '#approach' },
   { label: 'Work', href: '#work' },
+  { label: 'Services', href: '#services' },
+  { label: 'Approach', href: '#approach' },
   { label: 'About', href: '#about' },
 ];
 
 export const Navbar = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const closeMenu = () => setIsMenuOpen(false);
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-navy-950/80 backdrop-blur-xl border-b border-border/50'
-          : 'bg-transparent'
-      }`}
-    >
-      <nav className="container-wide flex items-center justify-between h-20">
-        {/* Logo */}
-        <a href="#" className="flex items-center gap-2 group">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-500 to-cyan-500 flex items-center justify-center">
-            {/* <span className="font-display font-bold text-navy-950">D</span> */}
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="#0f1729"
-              className="w-5 h-5"
-            >
-              <path d="M4 5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.172a2 2 0 0 1-1.414-.586l-.828-.828A2 2 0 0 0 12.172 3H11.83a2 2 0 0 0-1.414.586l-.828.828A2 2 0 0 1 8.172 5H4zM12 8a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" />
-            </svg>
-            
-          </div>
-          <span className="font-display font-semibold text-xl text-foreground group-hover:text-sky-400 transition-colors">
-            DigitalSkies
-          </span>
+    <header id="top" className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur">
+      <nav aria-label="Main navigation" className="container-wide flex h-16 items-center justify-between">
+        <a href="#top" className="font-display text-xl font-bold text-foreground" onClick={closeMenu}>
+          Digital<span className="text-primary">Skies</span>
         </a>
 
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-10">
+        <div className="hidden items-center gap-8 md:flex">
           {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors link-underline"
-            >
+            <a key={link.href} href={link.href} className="text-sm text-muted-foreground transition-colors hover:text-foreground">
               {link.label}
             </a>
           ))}
         </div>
 
-        {/* CTA Button */}
-        <div className="hidden md:block">
-          <Button variant="hero" size="lg" asChild>
-            <a href="#contact">Book a Consultation</a>
-          </Button>
-        </div>
+        <Button asChild size="default" className="hidden h-10 rounded-none px-4 shadow-none md:inline-flex">
+          <a href="#contact">Discuss a project <ArrowUpRight aria-hidden="true" /></a>
+        </Button>
 
-        {/* Mobile Menu Button */}
-        <button
-          className="md:hidden p-2 text-foreground"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          aria-label="Toggle menu"
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          className="md:hidden"
+          aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={isMenuOpen}
+          onClick={() => setIsMenuOpen((open) => !open)}
         >
-          {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+          {isMenuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+        </Button>
       </nav>
 
-      {/* Mobile Menu */}
-      {isMobileMenuOpen && (
-        <div className="md:hidden absolute top-20 left-0 right-0 bg-navy-900/95 backdrop-blur-xl border-b border-border animate-fade-in">
-          <div className="container-wide py-6 flex flex-col gap-4">
+      {isMenuOpen && (
+        <div className="border-t border-border bg-background md:hidden">
+          <div className="container-wide flex flex-col gap-1 py-4">
             {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-lg text-muted-foreground hover:text-foreground transition-colors py-2"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
+              <a key={link.href} href={link.href} className="py-3 text-base text-foreground" onClick={closeMenu}>
                 {link.label}
               </a>
             ))}
-            <Button variant="hero" size="lg" className="mt-4" asChild>
-              <a href="#contact" onClick={() => setIsMobileMenuOpen(false)}>
-                Book a Consultation
-              </a>
+            <Button asChild size="lg" className="mt-2 h-11 rounded-none shadow-none">
+              <a href="#contact" onClick={closeMenu}>Discuss a project <ArrowUpRight aria-hidden="true" /></a>
             </Button>
           </div>
         </div>

@@ -1,77 +1,147 @@
+import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import ProjectCard from '../ui/project-card'; 
+import druppImage from '@/assets/drupp.jpg.asset.json';
+import easternBlendsImage from '@/assets/eastern-blends.jpg.asset.json';
+import ispSupportImage from '@/assets/isp-support.jpg.asset.json';
+import poTraderImage from '@/assets/po-expert-trader.jpg.asset.json';
+import shophubImage from '@/assets/shophub.jpg.asset.json';
 
+const supportRecording = '/videos/support-automation.mp4';
 
-const projects = [
-  {
-    title: 'PO Signal Trader',
-    category: 'Mobile Application',
-    description: 'An application that helps beginner traders kickstart their trading journey. The app automatically copies trading orders placed by select professional traders. Users are also able to set trading configurations to manage risk and can view their trading statistics to inform on their trading settings.Features an easy to use UI and a smooth user experience.',
-    metrics: '300% increase in conversion rate',
-    link:"https://play.google.com/store/apps/details?id=com.digitalskies.testapp",
-    image: 'assets/trading-app.png',
-  },
-  {
-    title: 'Drupp Ride-Hailing App',
-    category: 'Mobile Application',
-    description: 'A ride-hailing app developed for Drupp Ltd Nigeria. Features ability to see nearby drivers, one-on-one communication between drivers and riders, ride  live-tracking, payment system among other features of ride-hailing apps. Easy to use and a visually appealing UI.The app  uses android and third-party APIs to be able to support these capabilities.',
-    metrics: '50,000+ appointments booked',
-    link:"https://www.mydrupp.com/",
-    image: 'assets/ride-hailing.png',
-  },
-  {
-    title: 'Plada Inventory Management App',
-    category: 'Mobile Application',
-    description: 'An Inventory management app made for SDV ,Portugal. It features inter-shop inventory transfers, sales recording, Sample registration and periodic inventory events. The app is data heavy and called for rigorous testing to ensure accuracy.',
-    metrics: '40% reduction in delivery times',
-    link:"#",
-    image: 'assets/inventory-app.png',
-  },
-  // {
-  //   title: 'Shophub Marketplace',
-  //   category: 'Website',
-  //   description: 'A peer to peer platform that connects buyers and sellers and hosted on WorldApp. Users are able to browse a wide range of products with the option to pay in WorldCoin (CryptoCurrency). Built with scalability in mind to handle a growing number of users and transactions while maintaining optimal performance.',
-  //   metrics: '40% reduction in delivery times',
-  //   link:"#work",
-  //   image: 'assets/shophub_marketplace.png',
-  // },
-];
+const CaseLink = () => (
+  <a href="#contact" className="mt-8 inline-flex items-center gap-2 border-b border-current py-1 text-sm font-semibold transition-colors hover:text-primary">
+    Discuss a similar project <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+  </a>
+);
 
 export const Portfolio = () => {
+  const [supportVideoReady, setSupportVideoReady] = useState(false);
+
   return (
-    <section id="work" className="py-12 md:py-16 lg:py-20 relative bg-navy-900/30">
+    <section id="work" aria-labelledby="work-title" className="border-t border-border py-16 sm:py-20 lg:py-24">
       <div className="container-wide">
-        {/* Section header */}
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16">
-          <div className="max-w-2xl">
-            <span className="text-sm text-sky-400 font-medium tracking-wide uppercase mb-4 block">
-              Our Work
-            </span>
-            <h2 className="font-display text-4xl md:text-5xl font-bold mb-6">
-              Problems solved, results delivered
-            </h2>
-            <p className="text-xl text-muted-foreground">
-              A selection of projects where we've made a real impact.
+        <header className="mb-12 flex flex-col gap-4 border-b border-foreground pb-5 sm:flex-row sm:items-end sm:justify-between">
+          <h2 id="work-title" className="font-display text-4xl font-bold sm:text-5xl">Selected work</h2>
+          <p className="micro-label text-muted-foreground">Mobile · Web · AI · Commerce</p>
+        </header>
+
+        <article className="grid gap-8 border-b border-border pb-12 lg:grid-cols-[.78fr_1.22fr] lg:items-stretch lg:gap-12 lg:pb-16">
+          <div className="flex flex-col items-start pt-2">
+            <p className="micro-label mb-3 text-primary">Commerce mini app · World App</p>
+            <h3 className="font-display text-3xl font-bold sm:text-4xl">ShopHub</h3>
+            <p className="mt-4 max-w-md leading-7 text-muted-foreground">
+              A marketplace inside World App where sellers list products and customers browse and pay in cryptocurrency.
             </p>
+            <div className="mt-5 grid w-full grid-cols-[auto_1fr] gap-x-6 border-y border-border py-3 text-sm">
+              <span className="micro-label text-muted-foreground">Includes</span>
+              <span>Sign-in, listings, categories, checkout in crypto</span>
+            </div>
+            <CaseLink />
+          </div>
+          <div className="flex min-h-[360px] items-center justify-center bg-muted px-4 py-6 sm:min-h-[440px]">
+            <img src={shophubImage.url} alt="ShopHub product browsing and marketplace interface" className="h-full max-h-[440px] w-full object-contain" />
+          </div>
+        </article>
+      </div>
+
+      <article className="mt-0 bg-secondary text-secondary-foreground">
+        <div className="container-wide grid gap-10 py-14 sm:py-16 lg:grid-cols-[.8fr_1.2fr] lg:items-center lg:gap-16 lg:py-20">
+          <div className="relative mx-auto w-full max-w-[380px] overflow-hidden bg-secondary-foreground/5">
+            <div className="relative aspect-[9/16] max-h-[540px]">
+              <img
+                src={ispSupportImage.url}
+                alt="Support automation chat interface for an internet service provider"
+                className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-300 ${supportVideoReady ? 'opacity-0' : 'opacity-100'}`}
+              />
+              <video
+                aria-label="Support automation screen recording"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                poster={ispSupportImage.url}
+                onCanPlay={() => setSupportVideoReady(true)}
+                onError={() => setSupportVideoReady(false)}
+                className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-300 ${supportVideoReady ? 'opacity-100' : 'opacity-0'}`}
+              >
+                <source src={supportRecording} type="video/mp4" />
+              </video>
+            </div>
+            {!supportVideoReady && (
+              <p className="border-t border-secondary-foreground/15 px-3 py-2 font-mono text-[10px] uppercase text-secondary-foreground/70">
+                Project preview
+              </p>
+            )}
+          </div>
+          <div className="max-w-2xl">
+            <p className="micro-label mb-3 text-primary">AI workflow · Internet service providers</p>
+            <h3 className="font-display text-3xl font-bold sm:text-5xl">Support automation for ISPs</h3>
+            <p className="mt-5 max-w-xl leading-7 text-secondary-foreground/75">
+              Routine customer enquiries — outages, billing, router resets — answered and routed automatically, with people stepping in only where needed.
+            </p>
+            <div className="mt-6 grid grid-cols-[auto_1fr] gap-x-6 border-y border-secondary-foreground/20 py-3 text-sm">
+              <span className="micro-label text-secondary-foreground/60">Includes</span>
+              <span>AI integration, workflow orchestration, hand-over to agents</span>
+            </div>
+            <CaseLink />
           </div>
         </div>
+      </article>
 
-        {/* Projects grid */}
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 items-start">
-          {projects.map((project) => (
-            <ProjectCard key={project.title} project={project} />
-          ))}
-        </div>
+      <div className="container-wide pt-14 sm:pt-16 lg:pt-20">
+        <article className="border-b border-border pb-12 sm:pb-16">
+          <div className="overflow-hidden bg-muted">
+            <img src={easternBlendsImage.url} alt="Eastern Blends Ugandan specialty coffee website and product range" loading="lazy" className="aspect-[16/9] w-full object-cover" />
+          </div>
+          <div className="grid gap-5 pt-5 sm:grid-cols-[.8fr_1.2fr] sm:items-start">
+            <div>
+              <p className="micro-label mb-2 text-primary">Business website</p>
+              <h3 className="font-display text-3xl font-bold sm:text-4xl">Eastern Blends</h3>
+            </div>
+            <div>
+              <p className="leading-7 text-muted-foreground">A website for an importer bringing coffee from Uganda to new markets.</p>
+              <div className="mt-4 grid grid-cols-[auto_1fr] gap-x-6 border-y border-border py-3 text-sm">
+                <span className="micro-label text-muted-foreground">Includes</span>
+                <span>Brand presentation, product range, enquiry flow</span>
+              </div>
+              <CaseLink />
+            </div>
+          </div>
+        </article>
 
-        {/* More projects hint */}
-        <div className="text-center mt-12">
-          <p className="text-muted-foreground">
-            More case studies coming soon. 
-            <a href="#contact" className="text-sky-400 hover:text-sky-300 ml-1 link-underline">
-              Get in touch
-            </a>
-            {' '}to discuss your project.
-          </p>
+        <div className="grid gap-10 pt-10 md:grid-cols-2 md:gap-8 lg:gap-12">
+          <article>
+            <div className="flex min-h-[300px] items-center justify-center bg-muted p-5 sm:min-h-[360px]">
+              <img src={druppImage.url} alt="Drupp ride-hailing app with live route and booking details" loading="lazy" className="h-full max-h-[360px] w-full object-contain" />
+            </div>
+            <div className="pt-5">
+              <p className="micro-label mb-2 text-primary">Ride-hailing app · Nigeria</p>
+              <h3 className="font-display text-2xl font-bold sm:text-3xl">Drupp</h3>
+              <p className="mt-3 max-w-lg leading-7 text-muted-foreground">A ride-hailing app built for Drupp Ltd, connecting riders with nearby drivers.</p>
+              <div className="mt-4 grid grid-cols-[auto_1fr] gap-x-6 border-y border-border py-3 text-sm">
+                <span className="micro-label text-muted-foreground">Includes</span>
+                <span>Nearby drivers, rider–driver chat, live tracking, payments</span>
+              </div>
+              <CaseLink />
+            </div>
+          </article>
+
+          <article>
+            <div className="flex min-h-[300px] items-center justify-center bg-muted p-5 sm:min-h-[360px]">
+              <img src={poTraderImage.url} alt="PO Expert Trader mobile forex analysis and trading interface" loading="lazy" className="h-full max-h-[360px] w-full object-contain" />
+            </div>
+            <div className="pt-5">
+              <p className="micro-label mb-2 text-primary">Mobile product · Forex</p>
+              <h3 className="font-display text-2xl font-bold sm:text-3xl">PO Expert Trader</h3>
+              <p className="mt-3 max-w-lg leading-7 text-muted-foreground">A trading assistant that brings learning material and analysis tools together in one app.</p>
+              <div className="mt-4 grid grid-cols-[auto_1fr] gap-x-6 border-y border-border py-3 text-sm">
+                <span className="micro-label text-muted-foreground">Includes</span>
+                <span>Lessons, strategy analysis, market scan</span>
+              </div>
+              <CaseLink />
+            </div>
+          </article>
         </div>
       </div>
     </section>

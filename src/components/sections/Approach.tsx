@@ -1,93 +1,51 @@
-import { motion } from "framer-motion";
-import { Search, Compass, Code2, Rocket } from "lucide-react";
-
-const steps = [
+const stages = [
   {
-    icon: Search,
-    number: "01",
-    title: "Discover",
-    description: "We start by understanding your business, users, and goals. No assumptions—just clear questions and active listening.",
+    title: 'Understand',
+    description: 'We learn how your business works today, where it gets stuck and what you want to change.',
+    outcome: 'A shared picture of the problem',
   },
   {
-    icon: Compass,
-    number: "02",
-    title: "Design",
-    description: "We map out the architecture and user experience. You'll see the plan before we write a single line of code.",
+    title: 'Define',
+    description: 'We propose the right solution — sometimes smaller than expected — and agree scope, timeline and cost.',
+    outcome: 'A clear scope and plan',
   },
   {
-    icon: Code2,
-    number: "03",
-    title: "Develop",
-    description: "We build in focused sprints with regular check-ins. You'll always know what's happening and what's next.",
+    title: 'Build',
+    description: 'We design, develop and test in short cycles, showing you working software as it takes shape.',
+    outcome: 'Regular demos you can try',
   },
   {
-    icon: Rocket,
-    number: "04",
-    title: "Deploy",
-    description: "We launch with confidence and stick around to ensure everything runs smoothly. Your success is our success.",
+    title: 'Deliver',
+    description: 'We deploy, help your team adopt it and stay on hand for support and improvements.',
+    outcome: 'Software in use, not just shipped',
   },
 ];
 
-export function Approach () {
+export function Approach() {
   return (
-    <section id="approach" className="py-12 md:py-16 lg:py-20 relative bg-navy-900/50">
+    <section id="approach" aria-labelledby="approach-title" className="border-b border-border bg-muted/50 py-16 sm:py-20 lg:py-24">
       <div className="container-wide">
-        {/* Section header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center max-w-2xl mx-auto mb-16"
-        >
-          <h2 className="headline-medium mb-4">
-            How we <span className="text-gradient">work</span>
-          </h2>
-          <p className="body-large text-muted-foreground">
-            A clear process that keeps you informed and in control, 
-            from first conversation to final launch.
+        <div className="mb-10 grid gap-5 md:grid-cols-2 md:items-end md:gap-10">
+          <h2 id="approach-title" className="font-display text-4xl font-bold sm:text-5xl">How we work</h2>
+          <p className="max-w-xl leading-7 text-muted-foreground md:justify-self-end">
+            The same four stages whether it’s a two-week integration or a new product. You’ll know what happens next at every point.
           </p>
-        </motion.div>
+        </div>
 
-        {/* Process steps */}
-        <div className="relative">
-          {/* Connecting line */}
-          <div className="hidden lg:block absolute top-24 left-0 right-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
-            {steps.map((step, index) => (
-              <motion.div
-                key={step.number}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.15 }}
-                className="relative text-center lg:text-left"
-              >
-                {/* Step number */}
-                <div className="relative inline-flex lg:block mb-6">
-                  <div className="w-16 h-16 rounded-full bg-background border border-border flex items-center justify-center mx-auto lg:mx-0 relative z-10">
-                    <step.icon className="w-7 h-7 text-primary" />
-                  </div>
-                  <span className="absolute -top-2 -left-8 w-6 h-6 rounded-full bg-primary text-primary-foreground text-xs font-semibold flex items-center justify-center">
-                    {index + 1}
-                  </span>
-                </div>
-
-                {/* Content */}
-                <h3 className="text-xl font-display font-semibold mb-3">
-                  {step.title}
-                </h3>
-                <p className="body-base text-muted-foreground">
-                  {step.description}
-                </p>
-              </motion.div>
-            ))}
-          </div>
+        <div className="grid gap-8 border-t border-dashed border-primary pt-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          {stages.map((stage, index) => (
+            <article key={stage.title} className="relative">
+              <span aria-hidden="true" className="absolute -top-[26px] left-0 h-3 w-3 border-2 border-primary bg-background" />
+              <p className="micro-label mb-3 text-primary">Stage {index + 1}</p>
+              <h3 className="font-display text-xl font-bold sm:text-2xl">{stage.title}</h3>
+              <p className="mt-3 min-h-[78px] text-sm leading-6 text-muted-foreground">{stage.description}</p>
+              <p className="mt-3 border-t border-border pt-3 text-sm">You get: {stage.outcome}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>
   );
-};
+}
 
 

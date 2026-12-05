@@ -7,8 +7,6 @@
    Colors: Deep navy to sky blue with cyan accents
 */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-
 @layer base {
   :root {
     /* Core blues - deep to light (lightened) */
@@ -49,35 +47,35 @@
     --blue-400: 217 100% 50%;
     
     /* Semantic tokens */
-    --background: var(--navy-950);
-    --foreground: var(--slate-100);
+    --background: 42 21% 94%;
+    --foreground: 220 9% 12%;
     
-    --card: var(--navy-900);
-    --card-foreground: var(--slate-100);
+    --card: 42 23% 92%;
+    --card-foreground: 220 9% 12%;
     
-    --popover: var(--navy-800);
-    --popover-foreground: var(--slate-100);
+    --popover: 42 21% 94%;
+    --popover-foreground: 220 9% 12%;
     
-    --primary: var(--sky-500);
-    --primary-foreground: var(--navy-950);
+    --primary: 221 78% 50%;
+    --primary-foreground: 0 0% 100%;
     
-    --secondary: var(--navy-800);
-    --secondary-foreground: var(--slate-200);
+    --secondary: 220 9% 12%;
+    --secondary-foreground: 42 21% 94%;
     
-    --muted: var(--navy-700);
-    --muted-foreground: var(--slate-400);
+    --muted: 40 14% 89%;
+    --muted-foreground: 215 9% 34%;
     
-    --accent: var(--cyan-500);
-    --accent-foreground: var(--navy-950);
+    --accent: 221 78% 50%;
+    --accent-foreground: 0 0% 100%;
     
-    --destructive: 0 84% 60%;
-    --destructive-foreground: var(--slate-100);
+    --destructive: 0 75% 48%;
+    --destructive-foreground: 0 0% 100%;
     
-    --border: var(--navy-700);
-    --input: var(--navy-700);
-    --ring: var(--sky-500);
+    --border: 36 10% 78%;
+    --input: 36 10% 78%;
+    --ring: 221 78% 50%;
     
-    --radius: 0.75rem;
+    --radius: 0.125rem;
     
     /* Gradients */
     --gradient-sky: linear-gradient(135deg, hsl(var(--sky-500)) 0%, hsl(var(--cyan-500)) 100%);
@@ -112,12 +110,12 @@
   
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: 'DM Sans', system-ui, sans-serif;
   }
   
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Space Grotesk', system-ui, sans-serif;
-    @apply tracking-tight;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    @apply tracking-normal;
   }
 }
 
@@ -155,9 +153,16 @@
   /* Abstract grid background */
   .bg-grid {
     background-image: 
-      linear-gradient(hsl(var(--navy-700) / 0.3) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(var(--navy-700) / 0.3) 1px, transparent 1px);
+      linear-gradient(hsl(var(--border) / 0.65) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.65) 1px, transparent 1px);
     background-size: 60px 60px;
+  }
+
+  .hero-project-grid {
+    background-image:
+      linear-gradient(hsl(var(--border) / 0.7) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.7) 1px, transparent 1px);
+    background-size: 50px 50px;
   }
   
   /* Radial glow */
@@ -205,8 +210,13 @@
     @apply max-w-7xl mx-auto px-6;
   }
 
+  .micro-label {
+    @apply font-mono text-[10px] uppercase leading-4;
+    letter-spacing: 0.12em;
+  }
+
   .headline-medium {
-    @apply text-3xl sm:text-4xl font-bold tracking-tight leading-tight;
+    @apply text-3xl sm:text-4xl font-bold tracking-normal leading-tight;
   }
 
   .body-large {
@@ -219,4 +229,16 @@
   .animation-delay-300 { animation-delay: 300ms; }
   .animation-delay-400 { animation-delay: 400ms; }
   .animation-delay-500 { animation-delay: 500ms; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -23,7 +23,7 @@ const stages = [
 
 export function Approach() {
   return (
-    <section id="approach" aria-labelledby="approach-title" className="border-b border-border bg-muted/50 py-16 sm:py-20 lg:py-24">
+    <section id="approach" aria-labelledby="approach-title" className="scroll-mt-16 border-b border-border bg-muted/50 py-16 sm:py-20 lg:py-24">
       <div className="container-wide">
         <div className="mb-10 grid gap-5 md:grid-cols-2 md:items-end md:gap-10">
           <h2 id="approach-title" className="font-display text-4xl font-bold sm:text-5xl">How we work</h2>

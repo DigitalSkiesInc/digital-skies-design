@@ -56,7 +56,7 @@ export function Services() {
 
   return (
     <>
-      <section id="services" aria-labelledby="services-title" className="border-y border-border bg-muted/50 py-16 sm:py-20 lg:py-24">
+      <section id="services" aria-labelledby="services-title" className="scroll-mt-16 border-y border-border bg-muted/50 py-16 sm:py-20 lg:py-24">
         <div className="container-wide">
           <div className="mb-10 grid gap-5 md:grid-cols-2 md:items-end md:gap-10">
             <h2 id="services-title" className="font-display text-4xl font-bold sm:text-5xl">What we build</h2>

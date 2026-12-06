@@ -14,10 +14,10 @@ const heroProjects = [
 
 export const Hero = () => (
   <section aria-labelledby="hero-title" className="overflow-hidden">
-    <div className="container-wide grid gap-8 py-14 sm:py-16 lg:grid-cols-[1.35fr_.65fr] lg:items-end lg:gap-16 lg:py-20">
+    <div className="container-wide grid gap-8 py-10 sm:py-12 lg:grid-cols-[1.35fr_.65fr] lg:items-end lg:gap-16 lg:py-12">
       <div>
         <p className="micro-label mb-5 text-primary">DigitalSkies · Software studio</p>
-        <h1 id="hero-title" className="max-w-4xl font-display text-5xl font-bold leading-[1.02] text-foreground sm:text-6xl lg:text-7xl">
+        <h1 id="hero-title" className="max-w-4xl font-display text-5xl font-bold leading-[1.02] text-foreground sm:text-6xl lg:text-6xl">
           From a stubborn process or a new idea, to software that works.
         </h1>
       </div>

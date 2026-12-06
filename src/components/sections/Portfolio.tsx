@@ -18,7 +18,7 @@ export const Portfolio = () => {
   const [supportVideoReady, setSupportVideoReady] = useState(false);
 
   return (
-    <section id="work" aria-labelledby="work-title" className="border-t border-border py-16 sm:py-20 lg:py-24">
+    <section id="work" aria-labelledby="work-title" className="scroll-mt-16 border-t border-border py-16 sm:py-20 lg:py-24">
       <div className="container-wide">
         <header className="mb-12 flex flex-col gap-4 border-b border-foreground pb-5 sm:flex-row sm:items-end sm:justify-between">
           <h2 id="work-title" className="font-display text-4xl font-bold sm:text-5xl">Selected work</h2>

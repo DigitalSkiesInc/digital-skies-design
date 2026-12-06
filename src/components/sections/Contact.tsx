@@ -47,7 +47,14 @@ export const Contact = () => {
     setSubmitError('');
     setIsSubmitting(true);
     try {
-      const { error } = await supabase.from('contact_submissions').insert(parsed.data);
+      const submission = parsed.data as {
+        name: string;
+        email: string;
+        company: string;
+        topic: (typeof contactTopics)[number];
+        message: string;
+      };
+      const { error } = await supabase.from('contact_submissions').insert(submission);
       if (error) throw error;
       form.reset();
       setSelectedTopic(contactTopics[0]);
@@ -60,7 +67,7 @@ export const Contact = () => {
   };
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="bg-secondary py-16 text-secondary-foreground sm:py-20 lg:py-24">
+    <section id="contact" aria-labelledby="contact-title" className="scroll-mt-16 bg-secondary py-16 text-secondary-foreground sm:py-20 lg:py-24">
       <div className="container-wide grid gap-12 lg:grid-cols-[.9fr_1.1fr] lg:gap-20">
         <div className="flex flex-col">
           <div>
@@ -150,7 +157,7 @@ export const Contact = () => {
                 />
               </div>
 
-              {submitError && <p role="alert" className="text-sm text-destructive-foreground">{submitError}</p>}
+              {submitError && <p role="alert" className="text-sm text-destructive">{submitError}</p>}
 
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-xs text-secondary-foreground/55">Requests are stored privately for the DigitalSkies team.</p>

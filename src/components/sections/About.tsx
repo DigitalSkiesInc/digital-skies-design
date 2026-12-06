@@ -6,7 +6,7 @@ const principles = [
 ];
 
 export const About = () => (
-  <section id="about" aria-labelledby="about-title" className="border-b border-border py-16 sm:py-20 lg:py-24">
+  <section id="about" aria-labelledby="about-title" className="scroll-mt-16 border-b border-border py-16 sm:py-20 lg:py-24">
     <div className="container-wide grid gap-10 lg:grid-cols-2 lg:gap-20">
       <div>
         <p className="micro-label mb-4 text-primary">About DigitalSkies</p>

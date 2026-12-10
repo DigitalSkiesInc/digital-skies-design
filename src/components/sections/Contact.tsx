@@ -5,7 +5,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { supabase } from '@/integrations/supabase/client';
+import { collection, addDoc, serverTimestamp } from "firebase/firestore";
+import { db } from "@/lib/firebase";
 
 export const contactTopics = ['Mobile app', 'Website or web app', 'Automation', 'Integration', 'AI', 'Not sure yet'] as const;
 
@@ -26,12 +27,17 @@ export const Contact = () => {
   const [submitError, setSubmitError] = useState('');
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (isSubmitting) return;
+      event.preventDefault();
+  
+      if (isSubmitting) return;
+  
+      setIsSubmitting(true);
+  
+      const form = event.currentTarget;
 
-    const form = event.currentTarget;
-    const values = new FormData(form);
-    const parsed = contactSubmissionSchema.safeParse({
+      const values = new FormData(form);
+
+      const parsed = contactSubmissionSchema.safeParse({
       name: values.get('name'),
       email: values.get('email'),
       company: values.get('company') ?? '',
@@ -43,28 +49,50 @@ export const Contact = () => {
       setSubmitError(parsed.error.issues[0]?.message ?? 'Please check the details and try again.');
       return;
     }
-
-    setSubmitError('');
-    setIsSubmitting(true);
-    try {
-      const submission = parsed.data as {
-        name: string;
-        email: string;
-        company: string;
-        topic: (typeof contactTopics)[number];
-        message: string;
-      };
-      const { error } = await supabase.from('contact_submissions').insert(submission);
-      if (error) throw error;
-      form.reset();
-      setSelectedTopic(contactTopics[0]);
-      setIsSubmitted(true);
-    } catch {
-      setSubmitError('Your message could not be sent. Please try again or email info@digitalskies-tech.com.');
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
+  
+      const name = parsed.data.name;
+      const email = parsed.data.email;
+      const company = parsed.data.company;
+      const message = parsed.data.message;
+      const topic = parsed.data.topic;
+  
+      // --- Basic validation ---
+      if (!name || !email || !message) {
+        alert("Please fill in all required fields.");
+        return;
+      }
+  
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        alert("Please enter a valid email address.");
+        return;
+      }
+  
+      if (message.length < 10) {
+        alert("Please provide more details about your project.");
+        return;
+      }
+  
+      try {
+        await addDoc(collection(db, "contacts"), {
+          name,
+          email,
+          company: company || "",
+          topic,
+          message,
+          createdAt: serverTimestamp(),
+        });
+  
+        // Clear form after successful submission
+        form.reset();
+  
+        setIsSubmitted(true);
+        setSelectedTopic(contactTopics[0]);
+        setIsSubmitting(false);
+      } catch (error) {
+        console.error("Error submitting form:", error);
+        alert("Something went wrong. Please try again.");
+      }
+    };
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="scroll-mt-16 bg-secondary py-16 text-secondary-foreground sm:py-20 lg:py-24">

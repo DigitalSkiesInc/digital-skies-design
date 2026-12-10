@@ -47,7 +47,6 @@ export const Hero = () => (
               className="aspect-[9/16] w-full max-w-[210px] border border-border bg-muted object-cover shadow-sm"
             />
             <figcaption className="w-full max-w-[210px] py-3 font-mono text-[10px] leading-4 text-muted-foreground sm:text-xs">
-              {project.name}
             </figcaption>
           </figure>
         ))}

@@ -41,20 +41,20 @@ export const Portfolio = () => {
           </div>
           <div className="flex min-h-[360px] items-end justify-center gap-2 bg-muted px-3 py-6 sm:min-h-[520px] sm:gap-5 sm:px-4">
             <Phone
-              src="/assets/shophub.jpg"
-              alt=""
+              src="/assets/shophub-home.png"
+              alt="ShopHub home interface"
               loading="lazy"
               className="w-[26%] max-w-[180px] shadow-md"
             />
             <Phone
-              src="/assets/shophub.jpg"
-              alt="ShopHub product browsing and marketplace interface"
+              src="/assets/shophub-fashion.png"
+              alt="ShopHub fashion category interface"
               loading="lazy"
               className="w-[31%] max-w-[210px] shadow-md"
             />
             <Phone
-              src="/assets/shophub.jpg"
-              alt=""
+              src="/assets/shophub-categories.png"
+              alt="ShopHub categories interface"
               loading="lazy"
               className="w-[26%] max-w-[180px] shadow-md"
             />
@@ -132,14 +132,14 @@ export const Portfolio = () => {
           <article>
             <div className="flex min-h-[360px] items-end justify-center gap-3 overflow-hidden bg-muted p-5 sm:min-h-[440px] sm:gap-5 lg:min-h-[460px]">
               <Phone
-                src="/assets/drupp.jpg"
+                src="/assets/drupp-home.png"
                 alt="Drupp ride-hailing app with live route and booking details"
                 loading="lazy"
                 cut
                 className="w-[42%] max-w-[205px] shadow-md"
               />
               <Phone
-                src="/assets/drupp.jpg"
+                src="/assets/drupp-book-a-bus.png"
                 alt=""
                 loading="lazy"
                 cut
@@ -168,7 +168,7 @@ export const Portfolio = () => {
                 className="w-[42%] max-w-[205px] shadow-md"
               />
               <Phone
-                src="/assets/po-expert-trader.jpg"
+                src="/assets/po-expert-trader-stats.png"
                 alt=""
                 loading="lazy"
                 cut

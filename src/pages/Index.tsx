@@ -13,8 +13,8 @@ const Index = () => {
       <Navbar />
       <main>
         <Hero />
-        <Portfolio />
         <Services />
+        <Portfolio />
         <Approach />
         <About />
         <Contact />

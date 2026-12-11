@@ -64,33 +64,42 @@ export const Portfolio = () => {
 
       <article className="mt-0 bg-secondary text-secondary-foreground">
         <div className="container-wide grid gap-10 py-14 sm:py-16 lg:grid-cols-[.8fr_1.2fr] lg:items-center lg:gap-16 lg:py-20">
-          <div className="relative mx-auto w-full max-w-[380px] overflow-hidden bg-secondary-foreground/5">
-            <div className="relative aspect-[9/16] max-h-[540px]">
-              <img
+          <div className="flex min-h-[640px] flex-col items-center justify-center bg-muted p-6">
+            <div className="w-full max-w-[250px]">
+              <Phone
+                className="w-full shadow-md"
                 src="/assets/automated-support.jpg"
                 alt="Support automation chat interface for an internet service provider"
-                className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-300 ${supportVideoReady ? 'opacity-0' : 'opacity-100'}`}
-              />
-              <video
-                aria-label="Support automation screen recording"
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                poster="/assets/automated-support.jpg"
-                onCanPlay={() => setSupportVideoReady(true)}
-                onError={() => setSupportVideoReady(false)}
-                className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-300 ${supportVideoReady ? 'opacity-100' : 'opacity-0'}`}
+                loading="lazy"
               >
-                <source src="/assets/customer-support.mp4" type="video/mp4" />
-              </video>
+                <div className="relative aspect-[57/128] overflow-hidden rounded-[21px] bg-black">
+                  <img
+                    src="/assets/automated-support.jpg"
+                    alt="Support automation chat interface for an internet service provider"
+                    className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${supportVideoReady ? 'opacity-0' : 'opacity-100'}`}
+                  />
+                  <video
+                    aria-label="Support automation screen recording"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    poster="/assets/automated-support.jpg"
+                    onCanPlay={() => setSupportVideoReady(true)}
+                    onError={() => setSupportVideoReady(false)}
+                    className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${supportVideoReady ? 'opacity-100' : 'opacity-0'}`}
+                  >
+                    <source src="/assets/customer-support.mp4" type="video/mp4" />
+                  </video>
+                </div>
+              </Phone>
+              {!supportVideoReady && (
+                <p className="pt-2 text-center font-mono text-[10px] uppercase text-muted-foreground">
+                  Project preview
+                </p>
+              )}
             </div>
-            {!supportVideoReady && (
-              <p className="border-t border-secondary-foreground/15 px-3 py-2 font-mono text-[10px] uppercase text-secondary-foreground/70">
-                Project preview
-              </p>
-            )}
           </div>
           <div className="max-w-2xl">
             <p className="micro-label mb-3 text-primary">AI workflow · Internet service providers</p>

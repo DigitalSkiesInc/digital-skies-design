@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import { Phone } from '@/components/ui/phone';
 import druppImage from '@/assets/drupp.jpg.asset.json';
 import easternBlendsImage from '@/assets/eastern-blends.jpg.asset.json';
 import ispSupportImage from '@/assets/isp-support.jpg.asset.json';
@@ -38,8 +39,25 @@ export const Portfolio = () => {
             </div>
             <CaseLink />
           </div>
-          <div className="flex min-h-[360px] items-center justify-center bg-muted px-4 py-6 sm:min-h-[440px]">
-            <img src="/assets/shophub.jpg" alt="ShopHub product browsing and marketplace interface" className="h-full max-h-[440px] w-full object-contain" />
+          <div className="flex min-h-[360px] items-end justify-center gap-2 bg-muted px-3 py-6 sm:min-h-[520px] sm:gap-5 sm:px-4">
+            <Phone
+              src="/assets/shophub.jpg"
+              alt=""
+              loading="lazy"
+              className="w-[26%] max-w-[180px] shadow-md"
+            />
+            <Phone
+              src="/assets/shophub.jpg"
+              alt="ShopHub product browsing and marketplace interface"
+              loading="lazy"
+              className="w-[31%] max-w-[210px] shadow-md"
+            />
+            <Phone
+              src="/assets/shophub.jpg"
+              alt=""
+              loading="lazy"
+              className="w-[26%] max-w-[180px] shadow-md"
+            />
           </div>
         </article>
       </div>
@@ -112,8 +130,21 @@ export const Portfolio = () => {
 
         <div className="grid gap-10 pt-10 md:grid-cols-2 md:gap-8 lg:gap-12">
           <article>
-            <div className="flex min-h-[300px] items-center justify-center bg-muted p-5 sm:min-h-[360px]">
-              <img src="/assets/drupp.jpg" alt="Drupp ride-hailing app with live route and booking details" loading="lazy" className="h-full max-h-[360px] w-full object-contain" />
+            <div className="flex min-h-[360px] items-end justify-center gap-3 overflow-hidden bg-muted p-5 sm:min-h-[440px] sm:gap-5 lg:min-h-[460px]">
+              <Phone
+                src="/assets/drupp.jpg"
+                alt="Drupp ride-hailing app with live route and booking details"
+                loading="lazy"
+                cut
+                className="w-[42%] max-w-[205px] shadow-md"
+              />
+              <Phone
+                src="/assets/drupp.jpg"
+                alt=""
+                loading="lazy"
+                cut
+                className="w-[36%] max-w-[175px] shadow-md"
+              />
             </div>
             <div className="pt-5">
               <p className="micro-label mb-2 text-primary">Ride-hailing app · Nigeria</p>
@@ -128,8 +159,21 @@ export const Portfolio = () => {
           </article>
 
           <article>
-            <div className="flex min-h-[300px] items-center justify-center bg-muted p-5 sm:min-h-[360px]">
-              <img src="/assets/po-expert-trader.jpg" alt="PO Expert Trader mobile forex analysis and trading interface" loading="lazy" className="h-full max-h-[360px] w-full object-contain" />
+            <div className="flex min-h-[360px] items-end justify-center gap-3 overflow-hidden bg-muted p-5 sm:min-h-[440px] sm:gap-5 lg:min-h-[460px]">
+              <Phone
+                src="/assets/po-expert-trader.jpg"
+                alt="PO Expert Trader mobile forex analysis and trading interface"
+                loading="lazy"
+                cut
+                className="w-[42%] max-w-[205px] shadow-md"
+              />
+              <Phone
+                src="/assets/po-expert-trader.jpg"
+                alt=""
+                loading="lazy"
+                cut
+                className="w-[36%] max-w-[175px] shadow-md"
+              />
             </div>
             <div className="pt-5">
               <p className="micro-label mb-2 text-primary">Mobile product · Forex</p>

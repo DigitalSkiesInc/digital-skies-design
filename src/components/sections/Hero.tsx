@@ -1,15 +1,16 @@
 import { Button } from '@/components/ui/button';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
+import { Phone } from '@/components/ui/phone';
 import druppImage from '@/assets/drupp.jpg.asset.json';
 import ispSupportImage from '@/assets/isp-support.jpg.asset.json';
 import poTraderImage from '@/assets/po-expert-trader.jpg.asset.json';
 import shophubImage from '@/assets/shophub.jpg.asset.json';
 
 const heroProjects = [
-  { name: 'PO Expert Trader', image: '/assets/po-expert-trader.jpg', alt: 'PO Expert Trader mobile trading interface' },
-  { name: 'ShopHub', image: '/assets/shophub.jpg', alt: 'ShopHub mobile marketplace interface' },
-  { name: 'Drupp', image: '/assets/drupp.jpg', alt: 'Drupp ride-hailing app interface' },
-  { name: 'Support automation for ISPs', image: '/assets/automated-support.jpg', alt: 'Internet provider support automation chat interface' },
+  { name: 'PO Expert Trader', image: '/assets/po-expert-trader.jpg', alt: 'PO Expert Trader mobile trading interface', size: 'max-w-[160px]', desktopWidth: 'lg:w-[160px]' },
+  { name: 'ShopHub', image: '/assets/shophub.jpg', alt: 'ShopHub mobile marketplace interface', size: 'max-w-[210px]', desktopWidth: 'lg:w-[210px]' },
+  { name: 'Drupp', image: '/assets/drupp.jpg', alt: 'Drupp ride-hailing app interface', size: 'max-w-[185px]', desktopWidth: 'lg:w-[185px]' },
+  { name: 'Support automation for ISPs', image: '/assets/automated-support.jpg', alt: 'Internet provider support automation chat interface', size: 'max-w-[155px]', desktopWidth: 'lg:w-[155px]' },
 ];
 
 export const Hero = () => (
@@ -37,17 +38,15 @@ export const Hero = () => (
     </div>
 
     <div className="hero-project-grid border-y border-border">
-      <div className="container-wide grid grid-cols-2 items-end gap-3 pt-8 sm:gap-5 sm:pt-12 lg:grid-cols-4 lg:gap-8 lg:pt-16">
-        {heroProjects.map((project, index) => (
-          <figure key={project.name} className={`flex min-w-0 flex-col items-center ${index % 2 === 1 ? 'pt-7 sm:pt-12' : ''}`}>
-            <img
+      <div className="container-wide grid grid-cols-2 items-end gap-3 pt-8 sm:gap-5 sm:pt-12 lg:flex lg:justify-center lg:gap-6 lg:pt-16">
+        {heroProjects.map((project) => (
+          <figure key={project.name} className={`flex min-w-0 justify-center ${project.desktopWidth}`}>
+            <Phone
               src={project.image}
               alt={project.alt}
-              loading="eager"
-              className="aspect-[9/16] w-full max-w-[210px] border border-border bg-muted object-cover shadow-sm"
+              cut
+              className={`w-full ${project.size} shadow-sm`}
             />
-            <figcaption className="w-full max-w-[210px] py-3 font-mono text-[10px] leading-4 text-muted-foreground sm:text-xs">
-            </figcaption>
           </figure>
         ))}
       </div>

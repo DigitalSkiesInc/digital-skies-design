@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import { Phone } from '@/components/ui/phone';
 import druppImage from '@/assets/drupp.jpg.asset.json';
 import easternBlendsImage from '@/assets/eastern-blends.jpg.asset.json';
 import ispSupportImage from '@/assets/isp-support.jpg.asset.json';
@@ -38,41 +39,67 @@ export const Portfolio = () => {
             </div>
             <CaseLink />
           </div>
-          <div className="flex min-h-[360px] items-center justify-center bg-muted px-4 py-6 sm:min-h-[440px]">
-            <img src="/assets/shophub.jpg" alt="ShopHub product browsing and marketplace interface" className="h-full max-h-[440px] w-full object-contain" />
+          <div className="flex min-h-[360px] items-end justify-center gap-2 bg-muted px-3 py-6 sm:min-h-[520px] sm:gap-5 sm:px-4">
+            <Phone
+              src="/assets/shophub-home.png"
+              alt="ShopHub home interface"
+              loading="lazy"
+              className="w-[26%] max-w-[180px] shadow-md"
+            />
+            <Phone
+              src="/assets/shophub-fashion.png"
+              alt="ShopHub fashion category interface"
+              loading="lazy"
+              className="w-[31%] max-w-[210px] shadow-md"
+            />
+            <Phone
+              src="/assets/shophub-categories.png"
+              alt="ShopHub categories interface"
+              loading="lazy"
+              className="w-[26%] max-w-[180px] shadow-md"
+            />
           </div>
         </article>
       </div>
 
       <article className="mt-0 bg-secondary text-secondary-foreground">
         <div className="container-wide grid gap-10 py-14 sm:py-16 lg:grid-cols-[.8fr_1.2fr] lg:items-center lg:gap-16 lg:py-20">
-          <div className="relative mx-auto w-full max-w-[380px] overflow-hidden bg-secondary-foreground/5">
-            <div className="relative aspect-[9/16] max-h-[540px]">
-              <img
+          <div className="flex min-h-[640px] flex-col items-center justify-center bg-muted p-6">
+            <div className="w-full max-w-[250px]">
+              <Phone
+                className="w-full shadow-md"
                 src="/assets/automated-support.jpg"
                 alt="Support automation chat interface for an internet service provider"
-                className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-300 ${supportVideoReady ? 'opacity-0' : 'opacity-100'}`}
-              />
-              <video
-                aria-label="Support automation screen recording"
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                poster="/assets/automated-support.jpg"
-                onCanPlay={() => setSupportVideoReady(true)}
-                onError={() => setSupportVideoReady(false)}
-                className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-300 ${supportVideoReady ? 'opacity-100' : 'opacity-0'}`}
+                loading="lazy"
               >
-                <source src="/assets/customer-support.mp4" type="video/mp4" />
-              </video>
+                <div className="relative aspect-[57/128] overflow-hidden rounded-[21px] bg-black">
+                  <img
+                    src="/assets/automated-support.jpg"
+                    alt="Support automation chat interface for an internet service provider"
+                    className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${supportVideoReady ? 'opacity-0' : 'opacity-100'}`}
+                  />
+                  <video
+                    aria-label="Support automation screen recording"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    poster="/assets/automated-support.jpg"
+                    onCanPlay={() => setSupportVideoReady(true)}
+                    onError={() => setSupportVideoReady(false)}
+                    className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${supportVideoReady ? 'opacity-100' : 'opacity-0'}`}
+                  >
+                    <source src="/assets/customer-support.mp4" type="video/mp4" />
+                  </video>
+                </div>
+              </Phone>
+              {!supportVideoReady && (
+                <p className="pt-2 text-center font-mono text-[10px] uppercase text-muted-foreground">
+                  Project preview
+                </p>
+              )}
             </div>
-            {!supportVideoReady && (
-              <p className="border-t border-secondary-foreground/15 px-3 py-2 font-mono text-[10px] uppercase text-secondary-foreground/70">
-                Project preview
-              </p>
-            )}
           </div>
           <div className="max-w-2xl">
             <p className="micro-label mb-3 text-primary">AI workflow · Internet service providers</p>
@@ -112,8 +139,21 @@ export const Portfolio = () => {
 
         <div className="grid gap-10 pt-10 md:grid-cols-2 md:gap-8 lg:gap-12">
           <article>
-            <div className="flex min-h-[300px] items-center justify-center bg-muted p-5 sm:min-h-[360px]">
-              <img src="/assets/drupp.jpg" alt="Drupp ride-hailing app with live route and booking details" loading="lazy" className="h-full max-h-[360px] w-full object-contain" />
+            <div className="flex min-h-[360px] items-end justify-center gap-3 overflow-hidden bg-muted p-5 sm:min-h-[440px] sm:gap-5 lg:min-h-[460px]">
+              <Phone
+                src="/assets/drupp-home.png"
+                alt="Drupp ride-hailing app with live route and booking details"
+                loading="lazy"
+                cut
+                className="w-[42%] max-w-[205px] shadow-md"
+              />
+              <Phone
+                src="/assets/drupp-book-a-bus.png"
+                alt=""
+                loading="lazy"
+                cut
+                className="w-[36%] max-w-[175px] shadow-md"
+              />
             </div>
             <div className="pt-5">
               <p className="micro-label mb-2 text-primary">Ride-hailing app · Nigeria</p>
@@ -128,8 +168,21 @@ export const Portfolio = () => {
           </article>
 
           <article>
-            <div className="flex min-h-[300px] items-center justify-center bg-muted p-5 sm:min-h-[360px]">
-              <img src="/assets/po-expert-trader.jpg" alt="PO Expert Trader mobile forex analysis and trading interface" loading="lazy" className="h-full max-h-[360px] w-full object-contain" />
+            <div className="flex min-h-[360px] items-end justify-center gap-3 overflow-hidden bg-muted p-5 sm:min-h-[440px] sm:gap-5 lg:min-h-[460px]">
+              <Phone
+                src="/assets/po-expert-trader.jpg"
+                alt="PO Expert Trader mobile forex analysis and trading interface"
+                loading="lazy"
+                cut
+                className="w-[42%] max-w-[205px] shadow-md"
+              />
+              <Phone
+                src="/assets/po-expert-trader-stats.png"
+                alt=""
+                loading="lazy"
+                cut
+                className="w-[36%] max-w-[175px] shadow-md"
+              />
             </div>
             <div className="pt-5">
               <p className="micro-label mb-2 text-primary">Mobile product · Forex</p>
